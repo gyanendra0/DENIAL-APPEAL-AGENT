@@ -21,7 +21,7 @@ RUN npm run build
 # Caddy compiled here, not taken from the image below: v2.11.7, the newest release, was built with
 # a Go and two modules that have known vulnerabilities. Go 1.27.3 comes with this builder image.
 # Move these versions by hand: Dependabot does not read them; the image scan fails on a new finding.
-FROM caddy:2-builder-alpine@sha256:95a5e7e2692b5eb9545aadc5b90a39f6f509bee59c9508a493f83ee902eaef63 AS caddy-build
+FROM caddy:2-builder-alpine@sha256:86e132d1d6db8850352b2dbc15f82a4cb25363ac305ee41e11405873e5931f37 AS caddy-build
 
 RUN xcaddy build v2.11.7 \
     --with github.com/go-jose/go-jose/v4@v4.1.6 \
@@ -29,7 +29,7 @@ RUN xcaddy build v2.11.7 \
     --output /usr/bin/caddy
 
 
-FROM caddy:2-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 # curl is not used (the health check is BusyBox wget); removing it also removes libcurl and
 # brotli-libs. setcap lets the new binary bind ports 80 and 443 without root (a file capability

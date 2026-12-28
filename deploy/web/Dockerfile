@@ -6,7 +6,7 @@
 # so production mounts a volume there.
 
 # node:26-slim, the Node major version in frontend/.nvmrc; the digest names one exact image.
-FROM node:26-slim@sha256:712b5d4c10e5262e60d8c027f7eb84065d3fa6a6e8fe9001d0d877bdb030b7f7 AS build
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 
 WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
@@ -21,7 +21,7 @@ RUN npm run build
 # Caddy compiled here, not taken from the image below: v2.11.7, the newest release, was built with
 # a Go and two modules that have known vulnerabilities. Go 1.27.3 comes with this builder image.
 # Move these versions by hand: Dependabot does not read them; the image scan fails on a new finding.
-FROM caddy:2-builder-alpine@sha256:95a5e7e2692b5eb9545aadc5b90a39f6f509bee59c9508a493f83ee902eaef63 AS caddy-build
+FROM caddy:2-builder-alpine@sha256:9b3b78b3c3217d80a9c3b1ed0bef225f88a08b13b6ab49d2acb9c25236ce2d8b AS caddy-build
 
 RUN xcaddy build v2.11.7 \
     --with github.com/go-jose/go-jose/v4@v4.1.6 \
@@ -29,7 +29,7 @@ RUN xcaddy build v2.11.7 \
     --output /usr/bin/caddy
 
 
-FROM caddy:2-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 # curl is not used (the health check is BusyBox wget); removing it also removes libcurl and
 # brotli-libs. setcap lets the new binary bind ports 80 and 443 without root (a file capability
